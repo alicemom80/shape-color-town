@@ -453,8 +453,7 @@
 
     // ---------- 손가락 하나만 ----------
     function stagePt(e) {
-      const r = app.stage.getBoundingClientRect();
-      return [(e.clientX - r.left) * 1280 / r.width, (e.clientY - r.top) * 800 / r.height];
+      return TG.Rotation.stagePoint(e);
     }
     const inBox = (x, y, b, hRatio) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.w * hRatio;
     const onPaper = (x, y) => x >= CANVAS.x && x <= CANVAS.x + CANVAS.w && y >= CANVAS.y && y <= CANVAS.y + CANVAS.h;

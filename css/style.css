@@ -12,7 +12,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #24302a;
 
 #rotate-notice { display: none; position: fixed; inset: 0; background: #2b3a2f; color: #fff;
   flex-direction: column; align-items: center; justify-content: center; font-size: 28px; gap: 12px; z-index: 99; }
-@media (orientation: portrait) {
+/* 안내 문구는 마우스를 쓰는 컴퓨터에서 창이 세로일 때만. 휴대폰·태블릿은 화면을 돌려 보여 줌(js/rotation.js) */
+@media (orientation: portrait) and (pointer: fine) {
   #rotate-notice { display: flex; }
   #viewport { visibility: hidden; }
 }

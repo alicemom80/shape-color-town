@@ -102,12 +102,7 @@
     // ---------- 좌표 ----------
     toPx(x, y) { return [this.o.origin[0] + x * this.o.unit, this.o.origin[1] + y * this.o.unit]; }
     toUnits(px, py) { return [(px - this.o.origin[0]) / this.o.unit, (py - this.o.origin[1]) / this.o.unit]; }
-    eventToStage(e) {
-      const m = this.svg.getScreenCTM();
-      if (!m) return [0, 0];
-      const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
-      return [pt.x, pt.y];
-    }
+    eventToStage(e) { return window.TG.Rotation.stagePoint(e); }
 
     // ---------- 조각 ----------
     /** spec: {id,type,hex,colorName,rot,flip,cx,cy,scale,state,movable,data} */

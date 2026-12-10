@@ -12,8 +12,14 @@
   const chrome = document.getElementById('chrome');
 
   function fit() {
-    const s = Math.min(root.innerWidth / W, root.innerHeight / H);
-    stage.style.transform = `translate(${(root.innerWidth - W * s) / 2}px, ${(root.innerHeight - H * s) / 2}px) scale(${s})`;
+    const vw = root.innerWidth, vh = root.innerHeight;
+    if (TG.Rotation.isRotated()) {   // 세로로 든 휴대폰: 90도 돌려 가로로
+      const r = Math.min(vh / W, vw / H);
+      stage.style.transform = `translate(${(vw + H * r) / 2}px, ${(vh - W * r) / 2}px) rotate(90deg) scale(${r})`;
+      return;
+    }
+    const s = Math.min(vw / W, vh / H);
+    stage.style.transform = `translate(${(vw - W * s) / 2}px, ${(vh - H * s) / 2}px) scale(${s})`;
   }
   root.addEventListener('resize', fit);
   fit();

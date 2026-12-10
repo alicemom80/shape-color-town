@@ -518,12 +518,7 @@
     }
 
     // ---------- 손가락 하나만 ----------
-    function stagePt(e) {
-      const m = svg.getScreenCTM();
-      if (!m) return [0, 0];
-      const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
-      return [q.x, q.y];
-    }
+    const stagePt = (e) => TG.Rotation.stagePoint(e);
     /** 터치한 도형: 그림 반지름 × 1.5 안에서 가장 가까운 것 */
     function hit(x, y) {
       const list = game.stage === 2 ? (game.current ? [game.current] : []) : game.pieces;

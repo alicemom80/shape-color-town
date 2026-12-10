@@ -143,7 +143,8 @@
       const point = (e) => {
         const r = canvas.getBoundingClientRect();
         const clamp = (v, max) => Math.max(0, Math.min(max - 1, Math.round(v)));
-        return [clamp((e.clientX - r.left) * (W / r.width), W), clamp((e.clientY - r.top) * (H / r.height), H)];
+        const [fx, fy] = TG.Rotation.fraction(r, e);
+        return [clamp(fx * W, W), clamp(fy * H, H)];
       };
       /** 붓 한 구간: 임시 판에 긋고, 시작한 칸 모양으로 오려서 종이에 올림 */
       function segment(from, to) {

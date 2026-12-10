@@ -95,8 +95,7 @@
       });
     }
     function toStage(e) {
-      const r = app.stage.getBoundingClientRect();
-      return [(e.clientX - r.left) * 1280 / r.width, (e.clientY - r.top) * 800 / r.height];
+      return TG.Rotation.stagePoint(e);
     }
     function down(e, j) {
       e.stopPropagation();

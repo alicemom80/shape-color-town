@@ -171,12 +171,7 @@
     });
 
     // ---------- 손가락 하나만 ----------
-    function stagePt(e) {
-      const m = svg.getScreenCTM();
-      if (!m) return [0, 0];
-      const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
-      return [q.x, q.y];
-    }
+    const stagePt = (e) => TG.Rotation.stagePoint(e);
     const onBoard = (x, y) => x >= BOARD.x && x <= BOARD.x + BOARD.w && y >= BOARD.y && y <= BOARD.y + BOARD.h;
     function onDown(e) {
       if (act || busy) return;
