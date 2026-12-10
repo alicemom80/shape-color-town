@@ -1,0 +1,58 @@
+/* 색 알아보기 */
+.veil.light { background: rgba(255, 253, 240, .35); }
+.balloon { position: absolute; border: 0; background: none; padding: 0; cursor: pointer; animation: balloon-float 3s ease-in-out infinite; }
+.balloon img { pointer-events: none; filter: drop-shadow(0 8px 6px rgba(60, 40, 10, .22)); }
+.balloon:active { scale: .92; }
+@keyframes balloon-float { 50% { translate: 0 -14px; } }
+.color-card { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; background: rgba(255, 251, 236, .94); z-index: 3; }
+.color-card img { position: absolute; pointer-events: none; }
+.color-pop { animation: color-pop .35s ease-out; }
+@keyframes color-pop { from { scale: .4; opacity: 0; } 70% { scale: 1.08; opacity: 1; } }
+.color-word { position: absolute; left: 340px; right: 340px; top: 560px; text-align: center; font-size: 92px; font-weight: 900; color: #4a2c12;
+  background: #fff; border: 6px solid #c98d45; border-radius: 70px; padding: 4px 0 10px; }
+
+/* 색칠 놀이 */
+.coloring { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; }
+.pick-grid { position: absolute; left: 105px; top: 150px; width: 1070px; display: grid; grid-template-columns: repeat(5, 198px); grid-auto-rows: 215px; gap: 20px; }
+.pick-card { display: flex; align-items: center; justify-content: center; background: #fff; border: 6px solid #e6b673; border-radius: 26px; padding: 6px; cursor: pointer; box-shadow: 0 8px 14px rgba(60, 40, 10, .25); }
+.pick-card img { pointer-events: none; }
+.pick-card:active { scale: .95; }
+.pick-card.album { background: #fff3cf; }
+.album-grid { grid-template-columns: repeat(3, 320px); grid-auto-rows: 230px; left: 140px; }
+.album-shot { width: 320px; height: 230px; object-fit: contain; background: #fff; border: 8px solid #fff; border-radius: 14px; box-shadow: 0 8px 14px rgba(60, 40, 10, .3); }
+.album-close { position: absolute; left: 1150px; top: 150px; }
+.color-paper { position: absolute; background: #fff; border-radius: 18px; box-shadow: 0 10px 22px rgba(50, 30, 5, .35); overflow: hidden; }
+.color-paper canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; touch-action: none; }
+.color-paper .color-lines { pointer-events: none; }
+.color-wells { position: absolute; left: 1098px; top: 134px; display: grid; grid-template-columns: repeat(2, 76px); gap: 12px 12px; }
+.well { width: 76px; height: 76px; border-radius: 50%; border: 5px solid #fff; box-shadow: 0 4px 8px rgba(50, 30, 5, .35); cursor: pointer; padding: 0; }
+.well.on { scale: 1.18; border-color: #ffd23f; box-shadow: 0 0 0 5px #7a4a12; }
+.color-tools { position: absolute; left: 62px; top: 130px; display: flex; flex-direction: column; gap: 10px; }
+.tool { width: 96px; height: 96px; border-radius: 26px; border: 5px solid #e6b673; background: #fffaf0; padding: 7px; cursor: pointer; box-shadow: 0 5px 9px rgba(50, 30, 5, .3); }
+.tool img { pointer-events: none; }
+.tool.on { background: #ffe27a; border-color: #7a4a12; scale: 1.08; }
+
+/* 색깔 마을 게임 카드: 도형 마을 카드처럼 네모 틀 */
+.town-card img[data-file="gicon_colors.webp"], .town-card img[data-file="gicon_mix.webp"], .town-card img[data-file="gicon_coloring.webp"] {
+  box-sizing: border-box; aspect-ratio: 800 / 780; object-fit: contain; padding: 22px; border: 3.5px solid #6b3d10; border-radius: 30px; }
+.town-card img[data-file="gicon_colors.webp"] { background: #cfeaff; border-color: #23558a; }
+.town-card img[data-file="gicon_mix.webp"] { background: #fde595; }
+.town-card img[data-file="gicon_coloring.webp"] { background: #ffd6e2; border-color: #8a3552; }
+
+/* 시작 화면 마을 카드: 크게, 빛나는 테두리로 눈에 띄게 */
+.town-card.village > img:first-child { border-radius: 30px; animation: village-glow 1.6s ease-in-out infinite; }
+.town-card.village:active { scale: .95; }
+@keyframes village-glow {
+  0%, 100% { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px rgba(255, 214, 40, .7)); }
+  50% { filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 26px #ffd21f); }
+}
+
+/* 자유 도형 놀이 */
+.free-piece { cursor: pointer; filter: drop-shadow(0 5px 4px rgba(40, 40, 70, .25)); }
+.free-topic { position: absolute; padding: 0 0 6px; border: 0; background: none; font-size: 38px; cursor: pointer; white-space: nowrap; }
+.color-tools.free-tools { left: 26px; top: 300px; gap: 28px; }
+.free-tools .tool { width: 100px; height: 100px; padding: 0; border: 0; border-radius: 50%; background: none; box-shadow: none; filter: drop-shadow(0 6px 5px rgba(40, 30, 10, .35)); }
+.free-tools .tool:active { scale: .92; }
+.free-build, .free-pick { position: absolute; inset: 0; }
+.free-build[hidden], .free-pick[hidden] { display: none; }
+.free-pick { left: 97px; top: 138px; right: auto; bottom: auto; display: grid; grid-template-columns: repeat(6, 166px); grid-auto-rows: 166px; gap: 18px; }

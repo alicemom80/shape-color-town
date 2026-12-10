@@ -1,0 +1,137 @@
+/* 도형 마을 칠교 — 16:10 가로 무대(1280x800) */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #24302a;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+#stage { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; transform-origin: 0 0;
+  overflow: hidden; background: #e9f3dc; touch-action: none; border-radius: 6px; }
+#scene, #chrome { position: absolute; inset: 0; }
+#chrome { pointer-events: none; }
+#chrome > * { pointer-events: auto; }
+
+#rotate-notice { display: none; position: fixed; inset: 0; background: #2b3a2f; color: #fff;
+  flex-direction: column; align-items: center; justify-content: center; font-size: 28px; gap: 12px; z-index: 99; }
+@media (orientation: portrait) {
+  #rotate-notice { display: flex; }
+  #viewport { visibility: hidden; }
+}
+
+.scene-root { position: absolute; inset: 0; }
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.layer-svg { position: absolute; inset: 0; width: 1280px; height: 800px; touch-action: none; }
+.sprite { position: absolute; pointer-events: none; }
+.placeholder { position: absolute; background: #c9c9c9; border: 3px dashed #8d8d8d; border-radius: 16px;
+  color: #444; font-size: 14px; display: flex; align-items: center; justify-content: center; text-align: center; }
+
+/* 둥근 버튼(코드로 그린 틀) */
+.btn { position: absolute; width: 96px; height: 96px; border-radius: 50%; border: none; padding: 0;
+  background: radial-gradient(circle at 35% 30%, #fffdf6 0%, #fff3d6 55%, #f2d9a8 100%);
+  box-shadow: 0 6px 0 #c9a96b, 0 10px 18px rgba(60,40,10,.25); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: transform .12s; touch-action: none; }
+.btn:active, .btn.pressed { transform: translateY(4px) scale(.96); box-shadow: 0 2px 0 #c9a96b, 0 4px 10px rgba(60,40,10,.25); }
+.btn svg { width: 60px; height: 60px; pointer-events: none; }
+.btn.dim { opacity: .4; }
+.btn.hidden { display: none; }
+.btn.glow { animation: glow 1s ease-in-out infinite; }
+@keyframes glow { 0%,100% { box-shadow: 0 6px 0 #c9a96b, 0 0 0 0 rgba(255,214,79,.0); }
+  50% { box-shadow: 0 6px 0 #c9a96b, 0 0 0 14px rgba(255,214,79,.75); } }
+.btn-home { left: 24px; top: 20px; }
+.btn-lock { right: 24px; top: 20px; width: 80px; height: 80px; background: rgba(255,255,255,.55); box-shadow: none; }
+.btn-lock svg { width: 44px; height: 44px; }
+.btn-lock .ring { position: absolute; inset: -6px; width: 92px; height: 92px; }
+
+/* 코끼리 종이 인형 */
+.elephant { position: absolute; width: 700px; height: 620px; transform-origin: 0 100%; pointer-events: auto; cursor: pointer; }
+.elephant img { position: absolute; pointer-events: none; }
+.elephant .el-wrap { position: absolute; inset: 0; transform-origin: 50% 100%; animation: breathe 2.4s ease-in-out infinite; }
+.elephant.sleepy .el-wrap { animation-duration: 4s; }
+@keyframes breathe { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(1.02); } }
+.elephant .pose { left: 48px; bottom: 30px; height: 560px; display: none; transform-origin: 50% 100%; }
+.elephant .pose.on { display: block; }
+.elephant.flap .pose.on { animation: talk .3s ease-in-out 2; }
+@keyframes talk { 50% { transform: scale(1.03, .97); } }
+.elephant.nod .pose.on { animation: nod .25s ease-in-out 2; }
+@keyframes nod { 50% { transform: rotate(4deg); } }
+.elephant.hop { animation: hop .3s ease-out 2; }
+@keyframes hop { 50% { translate: 0 -24px; } }
+
+/* 별 항아리 */
+.star-jar { position: absolute; width: 120px; height: 140px; pointer-events: none; }
+.fly-star { position: absolute; width: 70px; height: 70px; pointer-events: none; z-index: 30; }
+
+/* 말풍선(괴물 주문) */
+.bubble { position: absolute; background: #fff; border-radius: 40px; border: 4px solid #e2d6c0;
+  box-shadow: 0 8px 18px rgba(0,0,0,.15); display: flex; align-items: center; justify-content: center; gap: 8px; }
+.bubble:after { content: ''; position: absolute; left: 36px; bottom: -26px; border: 14px solid transparent; border-top: 18px solid #fff; }
+
+/* 지도 장소 버튼 */
+.place-hot { position: absolute; border-radius: 50%; cursor: pointer; }
+.place-hot.debug { outline: 4px dashed #f0f; }
+.place-hot:active { background: rgba(255,255,255,.25); }
+
+/* 시작 화면 */
+.play-btn { width: 180px; height: 180px; left: 550px; top: 520px; }
+.play-btn svg { width: 100px; height: 100px; }
+
+/* 덮개 화면(이름 붙이기, 잠금 등) */
+.overlay { position: absolute; inset: 0; background: rgba(30,40,35,.55); display: flex; align-items: center; justify-content: center; z-index: 40; }
+.icon-grid { display: grid; grid-template-columns: repeat(6, 150px); gap: 20px; padding: 30px; background: #fffaf0; border-radius: 36px; }
+.icon-cell { width: 150px; height: 150px; border-radius: 28px; background: #fff; box-shadow: 0 5px 0 #e5d6b4; display: flex;
+  align-items: center; justify-content: center; cursor: pointer; }
+.icon-cell img { max-width: 120px; max-height: 120px; pointer-events: none; }
+.icon-cell.on { outline: 6px solid #ffb300; }
+
+/* 부모 메뉴(글자 화면) */
+.parent { position: absolute; inset: 0; background: #f7f4ec; z-index: 60; display: flex; color: #2b2b2b; font-size: 22px; }
+.parent nav { width: 260px; background: #e8e1cf; padding: 24px 16px; display: flex; flex-direction: column; gap: 10px; }
+.parent nav button { font: inherit; font-size: 22px; text-align: left; padding: 14px 18px; border: none; border-radius: 14px; background: transparent; cursor: pointer; }
+.parent nav button.on { background: #fff; font-weight: 700; }
+.parent main { flex: 1; padding: 32px 40px; overflow-y: auto; }
+.parent h2 { margin: 0 0 18px; font-size: 30px; }
+.parent .row { display: flex; align-items: center; gap: 12px; margin: 14px 0; flex-wrap: wrap; }
+.parent .row > label { min-width: 150px; }
+.parent .seg button { font: inherit; font-size: 20px; padding: 10px 18px; border: 2px solid #b9ad90; background: #fff; border-radius: 12px; cursor: pointer; min-width: 70px; }
+.parent .seg button.on { background: #4f7d4b; color: #fff; border-color: #4f7d4b; }
+.parent .muted { color: #888; font-size: 18px; }
+.parent .act { font: inherit; font-size: 20px; padding: 12px 20px; border-radius: 12px; border: none; background: #4f7d4b; color: #fff; cursor: pointer; }
+.parent .act.warn { background: #b54141; }
+.parent .close { position: absolute; right: 24px; top: 18px; font-size: 22px; }
+.parent ul.growth li { margin: 10px 0; line-height: 1.5; }
+.parent .album { display: grid; grid-template-columns: repeat(4, 200px); gap: 16px; }
+.parent .album figure { margin: 0; background: #fff; border-radius: 14px; padding: 8px; text-align: center; font-size: 16px; }
+
+.sleep-screen { position: absolute; inset: 0; background: #20283f; display: flex; align-items: flex-end; justify-content: center; }
+.sleep-screen .moon { position: absolute; right: 160px; top: 90px; width: 120px; height: 120px; border-radius: 50%; box-shadow: -26px 12px 0 0 #ffe9a8; }
+
+.shake { animation: shake .4s ease-in-out; }
+@keyframes shake { 20% { transform: translateX(-10px); } 40% { transform: translateX(10px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(6px); } }
+.pulse { animation: pulse 2s ease-in-out 3; }
+@keyframes pulse { 50% { opacity: .25; } }
+
+/* ---- 2차 감수 반영 ---- */
+/* 힌트 2: 따뜻한 노란 빛이 숨 쉬듯 */
+.glow-breathe { transform-box: fill-box; transform-origin: center; animation: glowb 1s ease-in-out infinite;
+  filter: drop-shadow(0 0 16px #FFD54F); }
+@keyframes glowb { 50% { transform: scale(1.06); filter: drop-shadow(0 0 24px #FFC107) brightness(1.08); } }
+/* 그림이 없을 때 회색 자리·파일 이름은 보이지 않게(목록은 TG.UI.missingImages) */
+.placeholder { visibility: hidden !important; }
+/* 잘 가 화면: 밤 그림이 오기 전 임시 밤하늘 */
+.sleep-screen { background: linear-gradient(#1c2340 0%, #2e3a66 70%, #4a4f7a 100%); }
+.sleep-star { position: absolute; width: 18px; height: 18px; }
+/* 코끼리 발밑 그림자 */
+.elephant .el-shadow { position: absolute; left: 170px; top: 575px; width: 400px; height: 50px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(40,50,30,.32) 0%, rgba(40,50,30,0) 70%); }
+/* 별 항아리 받침(배경 유리병과 구별) */
+.star-jar { width: 132px; height: 150px; }
+.star-jar .badge { position: absolute; left: 2px; top: 6px; width: 128px; height: 128px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fffdf3, #fff1cc 70%, #f3d98f 100%); border: 4px solid #f0b93a;
+  box-shadow: 0 6px 14px rgba(80,50,0,.28), 0 0 0 5px rgba(255,236,170,.55); }
+.star-jar svg { position: absolute; left: 14px; top: 2px; width: 104px; height: 122px; }
+/* 지도 장소 표시: 차례로 살짝 튐 */
+.place-mark { position: absolute; width: 64px; height: 64px; pointer-events: none; animation: markHop 4s ease-in-out infinite; }
+@keyframes markHop { 0%, 12%, 100% { transform: translateY(0); } 4% { transform: translateY(-16px); } 8% { transform: translateY(0); } 10% { transform: translateY(-6px); } }
+/* 공방 받침 자리 */
+.shelf-spot { position: absolute; width: 84px; height: 84px; border-radius: 50%; border: 4px dashed rgba(139,94,52,.55);
+  background: rgba(255,248,230,.45); pointer-events: none; }
+.parent .warn-banner { background: #fdecea; color: #8a1f1f; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; font-size: 19px; }

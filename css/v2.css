@@ -1,0 +1,123 @@
+/* 축소판(2026-12-09) 화면: 상자·판 UI 없이 장면 위 물건처럼 */
+.icon-btn { position: absolute; border: none; padding: 0; background: transparent; cursor: pointer; touch-action: none;
+  filter: drop-shadow(0 4px 4px rgba(40, 30, 10, .3)); transition: transform .12s; z-index: 25; }
+.icon-btn:active { transform: scale(.92); }
+.icon-btn .sprite { pointer-events: none; }
+.icon-btn.hidden, .hidden { display: none !important; }
+.icon-btn .ring { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); pointer-events: none; }
+.breathe { animation: breathe2 1.6s ease-in-out infinite; }
+@keyframes breathe2 { 50% { transform: scale(1.08); } }
+
+.hot { position: absolute; border-radius: 40%; cursor: pointer; }
+.hot.debug { outline: 4px dashed #f0f; }
+.hot.glow-hot { animation: hotGlow 1.4s ease-in-out infinite; }
+@keyframes hotGlow { 50% { box-shadow: inset 0 0 40px 10px rgba(255, 236, 150, .55); } }
+
+.prop { position: absolute; cursor: pointer; filter: drop-shadow(0 10px 8px rgba(40, 50, 20, .35));
+  animation: propHop 4s ease-in-out infinite; transform-origin: 50% 100%; }
+.prop:active { transform: scale(.95); }
+@keyframes propHop { 0%, 10%, 100% { transform: translateY(0); } 4% { transform: translateY(-14px); } 7% { transform: translateY(0) scale(1.03, .97); } }
+.no-hit { pointer-events: none; }
+
+.veil { position: absolute; inset: 0; background: rgba(255, 250, 235, .35); }
+.age-card { position: absolute; bottom: 200px; cursor: pointer; filter: drop-shadow(0 10px 8px rgba(40, 50, 20, .35));
+  animation: cardIn .45s cubic-bezier(.3, 1.6, .5, 1) both; transform-origin: 50% 100%; }
+.age-card.chosen { filter: drop-shadow(0 0 18px rgba(255, 214, 79, .95)) drop-shadow(0 10px 8px rgba(40, 50, 20, .35)); }
+.age-card.picked { animation: cardPick .5s ease-out both; }
+@keyframes cardIn { from { transform: scale(.4); opacity: 0; } }
+@keyframes cardPick { 40% { transform: scale(1.12, .9); } 70% { transform: translateY(-20px); } }
+
+/* 손 그림(튜토리얼) */
+.tut-hand { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 45;
+  filter: drop-shadow(0 8px 6px rgba(0, 0, 0, .3)); }
+.tut-hand.press { scale: .92; }
+.tut-hand .sprite { position: absolute; max-width: none; }
+.tut-hand.blink { animation: handBlink .7s ease-in-out infinite; }
+@keyframes handBlink { 50% { opacity: .35; } }
+
+/* 별 항아리: 완성할 때만 잠깐 */
+.star-jar.pop-in { animation: cardIn .35s cubic-bezier(.3, 1.6, .5, 1) both; }
+.star-jar .badge { display: none; }
+
+/* 도형 틀 맞추기 */
+.inset-piece { cursor: grab; }
+.wiggle { animation: wig .6s ease-in-out; transform-box: fill-box; transform-origin: center; }
+@keyframes wig { 25% { rotate: -6deg; } 75% { rotate: 6deg; } }
+.boing { animation: boing .45s cubic-bezier(.3, 1.6, .5, 1); transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes boing { 30% { scale: 1.15 .85; } 60% { scale: .92 1.12; translate: 0 -22px; } }
+.hole-glow { animation: holeGlow 1s ease-in-out infinite; }
+@keyframes holeGlow { 50% { opacity: .25; } }
+
+/* 그림 도감 */
+.book-cell { position: absolute; width: 118px; height: 118px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.book-cell img, .book-cell svg { max-width: 100%; max-height: 100%; pointer-events: none; }
+.book-cell.solved { filter: drop-shadow(0 3px 3px rgba(60, 40, 20, .25)); }
+.book-cell.hop { animation: cardPick .5s ease-out; }
+.book-lv { position: absolute; width: 56px; pointer-events: none; }
+
+/* 물감 섞기 */
+.paint-brush { position: absolute; left: 0; top: 0; width: 300px; height: 78px; pointer-events: none; z-index: 30;
+  transform-origin: 0 0; filter: drop-shadow(6px 10px 6px rgba(40, 20, 0, .3)); }
+.paint-brush img { position: absolute; right: 0; top: 0; width: 300px; height: 78px; }
+.paint-brush .tip { position: absolute; right: 2px; top: 22px; width: 44px; height: 34px; border-radius: 50% 60% 60% 50%;
+  mix-blend-mode: multiply; opacity: 0; transition: opacity .15s; }
+.paint-glow { animation: holeGlow .8s ease-in-out infinite; }
+.soft-shadow { filter: drop-shadow(0 10px 10px rgba(60, 40, 15, .3)); }
+.icon-btn.dim { opacity: .4; }
+.icon-btn.glow { animation: breathe2 1s ease-in-out infinite; filter: drop-shadow(0 0 14px rgba(255, 200, 40, .95)); }
+.btn-flip svg { width: 100%; height: 100%; pointer-events: none; }
+
+/* 뒤집기 축선(조각 가운데 점선): 뒤집을 때 잠깐 번쩍 */
+.flip-axis { stroke: #ffd54f; stroke-width: 5; stroke-dasharray: 10 8; stroke-linecap: round; pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(255, 200, 40, .95)); animation: axisFlash .5s ease-out both; }
+@keyframes axisFlash { 0% { opacity: 0; } 25% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+/* 도형 마을 게임 카드(아이콘 + 푯말) */
+.town-card { position: absolute; cursor: pointer; filter: drop-shadow(0 10px 8px rgba(40, 50, 20, .35)); animation: propHop 4s ease-in-out infinite; transform-origin: 50% 100%; }
+.town-card .sprite { position: relative; display: block; }
+.age-card .sprite { display: block; }
+
+.copyright { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font: 12px/1 sans-serif; color: rgba(60,50,30,.75); text-shadow: 0 0 4px rgba(255,255,255,.9); pointer-events: none; z-index: 5; }
+.parent .copyright { bottom: 10px; color: #666; text-shadow: none; }
+
+/* 가장자리 장식 약하게(조작 대상과 시선이 겹치지 않게): 어두운 비네트 + 채도 낮춤. 도구 그림보다 아래층 */
+.edge-calm { position: absolute; inset: 0; pointer-events: none; }
+.edge-calm.soft { background: radial-gradient(ellipse 72% 78% at 50% 50%, transparent 58%, rgba(30, 40, 15, .26) 100%); }
+.edge-calm.soft::before { content: ''; position: absolute; inset: 0; backdrop-filter: saturate(.55) brightness(.94);
+  -webkit-mask-image: radial-gradient(ellipse 70% 76% at 50% 50%, transparent 55%, #000 92%); mask-image: radial-gradient(ellipse 70% 76% at 50% 50%, transparent 55%, #000 92%); }
+/* 물감 책상: 모서리 장식(크레파스·화분·연필꽂이)은 확실히 낮춤. 겹치는 곳(팔레트·물컵 둘레)은 더 진하게 */
+.edge-calm.desk { background: radial-gradient(ellipse 70% 76% at 50% 50%, transparent 50%, rgba(50, 34, 14, .42) 100%),
+  radial-gradient(ellipse 240px 220px at 0 0, rgba(60, 40, 16, .5), transparent 100%),
+  radial-gradient(ellipse 200px 260px at 100% 0, rgba(60, 40, 16, .5), transparent 100%),
+  radial-gradient(ellipse 260px 200px at 0 100%, rgba(60, 40, 16, .5), transparent 100%),
+  radial-gradient(ellipse 190px 330px at 100% 78%, rgba(60, 40, 16, .5), transparent 100%),
+  radial-gradient(ellipse 60px 120px at 0 50%, rgba(60, 40, 16, .45), transparent 100%); }
+.edge-calm.desk::before { content: ''; position: absolute; inset: 0; backdrop-filter: saturate(.18) brightness(.9);
+  -webkit-mask-image: radial-gradient(ellipse 250px 230px at 0 0, #000 55%, transparent 100%), radial-gradient(ellipse 210px 270px at 100% 0, #000 55%, transparent 100%),
+    radial-gradient(ellipse 270px 210px at 0 100%, #000 55%, transparent 100%), radial-gradient(ellipse 200px 340px at 100% 78%, #000 55%, transparent 100%),
+    radial-gradient(ellipse 70px 130px at 0 50%, #000 55%, transparent 100%), radial-gradient(ellipse 70% 76% at 50% 50%, transparent 55%, rgba(0,0,0,.7) 100%);
+  mask-image: radial-gradient(ellipse 250px 230px at 0 0, #000 55%, transparent 100%), radial-gradient(ellipse 210px 270px at 100% 0, #000 55%, transparent 100%),
+    radial-gradient(ellipse 270px 210px at 0 100%, #000 55%, transparent 100%), radial-gradient(ellipse 200px 340px at 100% 78%, #000 55%, transparent 100%),
+    radial-gradient(ellipse 70px 130px at 0 50%, #000 55%, transparent 100%), radial-gradient(ellipse 70% 76% at 50% 50%, transparent 55%, rgba(0,0,0,.7) 100%); }
+/* 물감 붓 자국 질감(종이 결): canvas 알파에 약한 무늬 */
+.paint-canvas { filter: blur(.9px); }   /* 가장자리 살짝 번짐 */
+.paint-canvas.grain { -webkit-mask-size: 160px 160px; mask-size: 160px 160px; }
+
+/* 부모님 메뉴(한글 앱과 같은 모양) */
+.parent-tip { position: absolute; z-index: 55; padding: 12px 20px; border-radius: 20px; background: #fffaf0; border: 4px solid #3b2f1e; color: #3b2f1e; font-size: 27px; white-space: nowrap; pointer-events: none; }
+.parent-tip.hidden { display: none; }
+.parent-modal { position: absolute; inset: 0; z-index: 60; background: rgba(30, 42, 74, .55); display: grid; place-items: center; }
+.pm-panel { width: 640px; display: flex; flex-direction: column; gap: 13px; padding: 27px 35px; border-radius: 28px; background: #fffaf0; color: #3b2f1e; }
+.pm-panel h3 { margin: 0; font-weight: 400; font-size: 37px; }
+.pm-left { font-size: 24px; color: #7a6a52; margin-bottom: 4px; }
+.pm-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 26px; border-top: 2px solid #eee3cf; padding-top: 12px; }
+.pm-ctrls { display: flex; gap: 8px; }
+.pm-panel button, .pm-ig { font: inherit; font-size: 24px; border: 0; border-radius: 20px; padding: 9px 21px; background: #f2e7d2; color: #3b2f1e; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.pm-panel button.on { background: #4f9d4b; color: #fff; }
+.pm-panel button.danger { background: #e8685a; color: #fff; }
+.pm-panel button.pm-close { align-self: center; margin-top: 6px; padding: 10px 40px; font-size: 26px; }
+.pm-message { text-align: center; font-size: 22px; color: #2f7a35; }
+.pm-copyright { text-align: center; font-size: 19px; opacity: .6; }
+.pm-igicon { display: inline-block; position: relative; width: 1.25em; height: 1.25em; margin-right: .35em; vertical-align: -.28em; border-radius: .34em;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.pm-igicon::before { content: ''; position: absolute; inset: .2em; border: .09em solid #fff; border-radius: .3em; background: radial-gradient(circle at 78% 24%, #fff 0, #fff .07em, transparent .08em); }
+.pm-igicon::after { content: ''; position: absolute; left: 50%; top: 50%; width: .32em; height: .32em; transform: translate(-50%, -50%); border: .09em solid #fff; border-radius: 50%; }

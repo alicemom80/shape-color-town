@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#2b3a2f">
+  <title>도형 마을 칠교</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/v2.css">
+  <link rel="stylesheet" href="css/colors.css">
+  <link rel="stylesheet" href="css/font.css">
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage" aria-label="도형 마을">
+      <div id="scene"></div>
+      <div id="chrome"></div>
+    </div>
+  </div>
+  <div id="rotate-notice" aria-live="polite">
+    <svg viewBox="0 0 120 120" width="140" height="140" aria-hidden="true">
+      <rect x="38" y="14" width="44" height="78" rx="8" fill="none" stroke="#fff" stroke-width="6"/>
+      <path d="M22 70 a40 40 0 0 0 60 34" fill="none" stroke="#ffd54f" stroke-width="6" stroke-linecap="round"/>
+      <path d="M78 94 l8 12 l-14 2" fill="none" stroke="#ffd54f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <p>가로로 돌려 주세요</p>
+  </div>
+
+  <script src="js/puzzle-data.js"></script>
+  <script src="js/voice-manifest.js"></script>
+  <script src="js/lines.js"></script>
+  <script src="js/paint-missions.js"></script>
+  <script src="js/colors.js"></script>
+  <script src="js/progress-rules.js"></script>
+  <script src="js/tangram-core.js"></script>
+  <script src="js/tangram-board.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/ui-icons.js"></script>
+  <script src="js/tutor.js"></script>
+  <!-- 축소판(2026-12-09): 마을 지도·괴물 식당·상상 정원·물감 공방(옛) 파일은 남겨 두고 불러오지 않음
+       js/scene-start-map.js, js/scene-restaurant.js, js/scene-garden.js, js/scene-workshop.js -->
+  <script src="js/scene-home.js"></script>
+  <script src="js/scene-inset.js"></script>
+  <script src="js/scene-forest.js"></script>
+  <script src="js/scene-book.js"></script>
+  <script src="js/scene-freeplay.js"></script>
+  <script src="js/scene-paint.js"></script>
+  <script src="js/scene-colors.js"></script>
+  <script src="js/line-art.js"></script>
+  <script src="js/scene-coloring.js"></script>
+  <script src="js/parent.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
