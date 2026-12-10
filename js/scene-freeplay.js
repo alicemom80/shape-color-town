@@ -53,7 +53,7 @@
   // 길쭉한 모양의 [가로, 세로] 비율(긴 쪽 = 1). 없으면 정사각형 자리를 씀
   const SLIM = { stick: [1, 0.1], hook: [0.56, 1], arch: [1, 0.55], drop: [0.75, 1], leaf: [1, 0.59], wave: [1, 0.22],
     cloud: [1, 0.62], door: [0.73, 1], icing: [1, 0.54], crown: [1, 0.73], diamond: [0.69, 1], canopyl: [0.74, 1], canopym: [0.87, 1], canopyr: [0.73, 1] };
-  const TOUCH = 56;                        // 얇은 도형도 손가락으로 잡히는 최소 두께
+  const TOUCH = 72;                        // 작거나 얇은 도형도 손가락으로 잡히는 최소 크기
   // 그림(놀이판·보관함·표지판) 자리와, 그 안에서 도형을 놓는 자리
   const FRAME = { x: 140, y: 190, w: 850, h: 509 };
   const BOARD = { x: 172, y: 222, w: 786, h: 445 };
@@ -66,7 +66,7 @@
   const NEXT_MS = 1200;
 
   const mixUp = (a) => a.map((v) => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
-  const thumbOf = (size, cell) => Math.max(cell * 0.45, Math.min(cell * 0.9, (size * 0.28 + 32) * cell / 105));   // 보관함에서의 크기
+  const thumbOf = (size, cell) => Math.max(cell * 0.7, Math.min(cell * 0.98, (size * 0.28 + 58) * cell / 105));   // 보관함에서의 크기
 
   function el(tag, attrs, parent) {
     const e = document.createElementNS(NS, tag);
@@ -99,7 +99,7 @@
       const g = el('g', { class: 'free-piece' }, parent);
       const [rw, rh] = SLIM[item.shape] || [1, 1];
       const w = size * rw, h = size * rh, tw = Math.max(w, TOUCH), th = Math.max(h, TOUCH);
-      if (SLIM[item.shape]) el('rect', { x: -tw / 2, y: -th / 2, width: tw, height: th, fill: 'transparent' }, g);
+      if (w < TOUCH || h < TOUCH) el('rect', { x: -tw / 2, y: -th / 2, width: tw, height: th, fill: 'transparent' }, g);
       el('image', { href: `assets/jelly/${item.shape}_${item.color}.webp`, x: -w / 2, y: -h / 2, width: w, height: h }, g);
       return g;
     }

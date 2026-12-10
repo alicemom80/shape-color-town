@@ -24,6 +24,7 @@
     let finish;
     const ended = new Promise((r) => { finish = r; });
     const skipBtn = UI.iconButton(rootEl, 'close', () => { skipped = true; TG.Voice.stop(); end(); }, { left: UI.POS.help + 'px', top: UI.POS.top + 'px' });   // 도움 버튼 자리에 건너뛰기
+    skipBtn.classList.add('pin-r');
     skipBtn.classList.add('tut-skip');
     app.tutorRunning = true;
     app.chromeSync();   // 도움 버튼은 튜토리얼 중 숨김

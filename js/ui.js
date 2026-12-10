@@ -66,8 +66,13 @@
     return img;
   }
 
+  // 화면 비율이 무대(16:10)와 달라 남는 자리: 배경 그림을 거울처럼 뒤집어 이어 붙여 끝까지 채움
+  const BLEED = [['-1280px', 0, 'scaleX(-1)'], ['1280px', 0, 'scaleX(-1)'], [0, '-800px', 'scaleY(-1)'], [0, '800px', 'scaleY(-1)']];
+
   function background(parent, file) {
-    return sprite(parent, file, { left: 0, top: 0, width: '1280px', height: '800px', objectFit: 'cover' }, 'bg');
+    const put = (left, top, extra) => sprite(parent, file, { left, top, width: '1280px', height: '800px', objectFit: 'cover' }, extra);
+    BLEED.forEach(([left, top, flip]) => { put(left, top, 'bg').style.transform = flip; });
+    return put(0, 0, 'bg');
   }
 
   function svgLayer(parent) {
@@ -100,6 +105,7 @@
     }
     place({ left, bottom, scale }) {
       this.scale = scale;
+      this.el.classList.toggle('at-left', left < 100);   // 왼쪽 구석이면 화면 모서리를 따라감
       Object.assign(this.el.style, { left: left + 'px', top: (800 - bottom - 620) + 'px', transform: `scale(${scale})` });
     }
     show(v) { this.el.style.display = v ? '' : 'none'; }

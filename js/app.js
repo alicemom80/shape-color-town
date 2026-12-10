@@ -11,20 +11,41 @@
   const sceneBox = document.getElementById('scene');
   const chrome = document.getElementById('chrome');
 
+  // 휴대폰은 화면이 작아서, 장면마다 놀이에 쓰는 부분 [왼쪽, 위, 오른쪽, 아래](무대 px)만 화면에 꽉 차게 키움
+  const FOCUS = {
+    shapeTown: [40, 150, 1260, 775], paintTown: [60, 140, 1250, 785], age: [60, 125, 1230, 780],
+    inset: [60, 120, 1240, 735], forest: [60, 130, 1275, 740], book: [60, 140, 1230, 795],
+    freeplay: [20, 88, 1275, 712], colors: [60, 95, 1220, 775], coloring: [40, 118, 1260, 765], paint: [10, 120, 1260, 800],
+  };
+  const PHONE_SHORT = 600;   // 짧은 쪽이 이보다 작은 터치 기기는 휴대폰
+  let sceneName = 'title';
+
   function fit() {
     const vw = root.innerWidth, vh = root.innerHeight;
-    if (TG.Rotation.isRotated()) {   // 세로로 든 휴대폰: 90도 돌려 가로로
-      const r = Math.min(vh / W, vw / H);
-      stage.style.transform = `translate(${(vw + H * r) / 2}px, ${(vh - W * r) / 2}px) rotate(90deg) scale(${r})`;
-      return;
-    }
-    const s = Math.min(vw / W, vh / H);
-    stage.style.transform = `translate(${(vw - W * s) / 2}px, ${(vh - H * s) / 2}px) scale(${s})`;
+    const rotated = TG.Rotation.isRotated();
+    const longSide = rotated ? vh : vw, shortSide = rotated ? vw : vh;
+    const phone = shortSide < PHONE_SHORT && root.matchMedia('(pointer: coarse)').matches;
+    const parentOpen = !!stage.querySelector('.parent-modal, .parent');   // 부모 메뉴는 전체가 보이게
+    const [x0, y0, x1, y1] = (phone && !parentOpen && FOCUS[sceneName]) || [0, 0, W, H];
+    const s = Math.min(longSide / (x1 - x0), shortSide / (y1 - y0));
+    const viewW = longSide / s, viewH = shortSide / s;                  // 화면에 보이는 크기(무대 px)
+    const left = (viewW >= W ? W / 2 : (x0 + x1) / 2) - viewW / 2;
+    const top = (y0 + y1) / 2 - viewH / 2;
+    // 버튼·코끼리·어두운 막·배경이 화면 모서리를 따라가게 함(css/colors.css)
+    stage.style.setProperty('--view-l', `${left}px`);
+    stage.style.setProperty('--view-t', `${top}px`);
+    stage.style.setProperty('--view-r', `${left + viewW - W}px`);
+    stage.style.setProperty('--view-b', `${top + viewH - H}px`);
+    stage.classList.toggle('phone', phone);
+    stage.style.transform = rotated   // 세로로 든 휴대폰: 90도 돌려 가로로
+      ? `translate(${vw + top * s}px, ${-left * s}px) rotate(90deg) scale(${s})`
+      : `translate(${-left * s}px, ${-top * s}px) scale(${s})`;
   }
   root.addEventListener('resize', fit);
   fit();
 
   // 브라우저 기본 동작(두 손가락 확대, 길게 눌러 메뉴) 막기
+  new MutationObserver(fit).observe(stage, { childList: true });   // 부모 메뉴가 열리고 닫힐 때
   stage.addEventListener('contextmenu', (e) => e.preventDefault());
   stage.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
 
@@ -56,6 +77,8 @@
       // 축소판: 빠진 장면(지도·식당·정원·공방)으로 가라고 하면 시작 화면으로(빈 화면 방지)
       name = ALIAS[name] || name;
       if (!TG.Scenes[name]) name = 'title';
+      sceneName = name;
+      fit();
       App.token++;
       if (App.current && App.current.inst && App.current.inst.exit) App.current.inst.exit();
       TG.Voice.stop();
@@ -100,13 +123,14 @@
     App.go(town || 'title');
   }, { left: P.edge + 'px', top: P.top + 'px' });
   const setBtn = UI.iconButton(chrome, 'settings', null, { left: P.settings + 'px', top: P.top + 'px' });
+  homeBtn.classList.add('pin-l'); backBtn.classList.add('pin-l'); setBtn.classList.add('pin-r');
   // 게임 안 [도움](튜토리얼 다시 보기)·[듣기](지금 문제 음성 다시 듣기). 초록 ▶는 시작 화면에만
   const helpBtn = UI.iconButton(chrome, 'help', () => { if (App.helpFn) App.helpFn(); }, { left: P.help + 'px', top: P.top + 'px' });
   const speakBtn = UI.iconButton(chrome, 'speaker', () => {
     const inst = App.current && App.current.inst;
     if (inst && inst.repeat && !App.tutorRunning) inst.repeat();
   }, { left: P.speak + 'px', top: P.top + 'px' });
-  helpBtn.classList.add('hidden'); speakBtn.classList.add('hidden');
+  helpBtn.classList.add('hidden', 'pin-r'); speakBtn.classList.add('hidden', 'pin-r');
   App.chromeSync = () => {
     const on = !!App.helpFn && !App.tutorRunning;
     helpBtn.classList.toggle('hidden', !on);
@@ -115,6 +139,7 @@
   // 부모 메뉴: 1초 누르고 있어야 열림. 아이가 톡 누르면 안내 말풍선만
   const tip = UI.h('div', 'parent-tip hidden', chrome, { role: 'status' });
   tip.textContent = '1초간 꾹 눌러주세요';
+  tip.classList.add('pin-r');
   tip.style.left = P.settings - 300 + 'px';
   tip.style.top = P.top + 22 + 'px';
   let openedAt = 0, tipTimer = null;

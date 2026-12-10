@@ -5,7 +5,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #24302a;
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 #viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
 #stage { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; transform-origin: 0 0;
-  overflow: hidden; background: #e9f3dc; touch-action: none; border-radius: 6px; }
+  overflow: visible; background: #e9f3dc; touch-action: none; }
 #scene, #chrome { position: absolute; inset: 0; }
 #chrome { pointer-events: none; }
 #chrome > * { pointer-events: auto; }

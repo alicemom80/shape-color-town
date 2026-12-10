@@ -56,3 +56,13 @@
 .free-build, .free-pick { position: absolute; inset: 0; }
 .free-build[hidden], .free-pick[hidden] { display: none; }
 .free-pick { left: 97px; top: 138px; right: auto; bottom: auto; display: grid; grid-template-columns: repeat(6, 166px); grid-auto-rows: 166px; gap: 18px; }
+
+/* 화면 모서리 따라가기: --view-* 는 js/app.js fit() 이 정함 */
+#stage .overlay, #stage .veil, #stage .edge-calm, #stage .parent-modal, #stage .parent { inset: var(--view-t, 0px) calc(var(--view-r, 0px) * -1) calc(var(--view-b, 0px) * -1) var(--view-l, 0px); }
+#stage .pin-l { translate: var(--view-l, 0px) var(--view-t, 0px); }
+#stage .pin-r { translate: var(--view-r, 0px) var(--view-t, 0px); }
+#stage .elephant { translate: 0 var(--view-b, 0px); }
+#stage .elephant.at-left { translate: var(--view-l, 0px) var(--view-b, 0px); }
+#stage.phone .pin-l, #stage.phone .pin-r { scale: .78; }
+#stage.phone .pin-l { transform-origin: 0 0; }
+#stage.phone .pin-r { transform-origin: 100% 0; }
