@@ -63,6 +63,9 @@
 #stage .pin-r { translate: var(--view-r, 0px) var(--view-t, 0px); }
 #stage .elephant { translate: 0 var(--view-b, 0px); }
 #stage .elephant.at-left { translate: var(--view-l, 0px) var(--view-b, 0px); }
-#stage.phone .pin-l, #stage.phone .pin-r { scale: .78; }
+/* 휴대폰: 버튼을 크게 */
+#stage.phone .pin-l, #stage.phone .pin-r { scale: 1.15; }
+#stage.phone .pin-stack1 { translate: calc(var(--view-r, 0px) + var(--dx)) calc(var(--view-t, 0px) + 118px); }
+#stage.phone .pin-stack2 { translate: calc(var(--view-r, 0px) + var(--dx)) calc(var(--view-t, 0px) + 236px); }
 #stage.phone .pin-l { transform-origin: 0 0; }
 #stage.phone .pin-r { transform-origin: 100% 0; }

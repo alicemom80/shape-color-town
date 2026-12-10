@@ -18,6 +18,8 @@
     freeplay: [20, 88, 1275, 712], colors: [60, 95, 1220, 775], coloring: [40, 118, 1260, 765], paint: [10, 120, 1260, 800],
   };
   const PHONE_SHORT = 600;   // 짧은 쪽이 이보다 작은 터치 기기는 휴대폰
+  // 놀잇감이 양옆까지 있는 장면은 큰 버튼이 가리지 않게 양옆 자리를 남김
+  const SIDE_ROOM = { inset: 1500, forest: 1500, freeplay: 1500, coloring: 1500, paint: 1620 };   // 보이는 최소 폭(무대 px)
   let sceneName = 'title';
 
   function fit() {
@@ -27,7 +29,8 @@
     const phone = shortSide < PHONE_SHORT && root.matchMedia('(pointer: coarse)').matches;
     const parentOpen = !!stage.querySelector('.parent-modal, .parent');   // 부모 메뉴는 전체가 보이게
     const [x0, y0, x1, y1] = (phone && !parentOpen && FOCUS[sceneName]) || [0, 0, W, H];
-    const s = Math.min(longSide / (x1 - x0), shortSide / (y1 - y0));
+    const minW = (phone && !parentOpen && SIDE_ROOM[sceneName]) || 0;
+    const s = Math.min(longSide / Math.max(x1 - x0, minW), shortSide / (y1 - y0));
     const viewW = longSide / s, viewH = shortSide / s;                  // 화면에 보이는 크기(무대 px)
     const left = (viewW >= W ? W / 2 : (x0 + x1) / 2) - viewW / 2;
     const top = (y0 + y1) / 2 - viewH / 2;
@@ -130,7 +133,10 @@
     const inst = App.current && App.current.inst;
     if (inst && inst.repeat && !App.tutorRunning) inst.repeat();
   }, { left: P.speak + 'px', top: P.top + 'px' });
-  helpBtn.classList.add('hidden', 'pin-r'); speakBtn.classList.add('hidden', 'pin-r');
+  helpBtn.classList.add('hidden', 'pin-r', 'pin-stack1'); speakBtn.classList.add('hidden', 'pin-r', 'pin-stack2');
+  // 휴대폰에서는 [도움][듣기]를 설정 버튼 아래로 세로로 쌓음
+  helpBtn.style.setProperty('--dx', `${P.settings - P.help}px`);
+  speakBtn.style.setProperty('--dx', `${P.settings - P.speak}px`);
   App.chromeSync = () => {
     const on = !!App.helpFn && !App.tutorRunning;
     helpBtn.classList.toggle('hidden', !on);
