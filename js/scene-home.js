@@ -58,6 +58,7 @@
       TG.Voice.unlock();
     };
     const enter = async (g) => {
+      if (TG.Outside.isInApp()) { TG.Outside.openOutside(); return; }   // 카톡 등에서는 바깥 브라우저로
       unlock();
       await L.say(line(g.say));
       L.go(app.timeUp ? 'sleep' : g.id);
